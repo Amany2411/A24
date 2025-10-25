@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amany Btoush | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Tajawal', 'Poppins', sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at top left, #a855f7, #3b0764);
+  color: #fff;
+  perspective: 1000px;
+  scroll-behavior: smooth;
+}
+
+/* ===== FLOATING GLASS SHAPES ===== */
+.glass-shape {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 50%;
+  animation: float 20s infinite ease-in-out;
+  pointer-events: none;
+}
+@keyframes float {
+  0% { transform: translate3d(0,0,0) rotate(0deg); }
+  50% { transform: translate3d(200px, -150px, 100px) rotate(180deg); }
+  100% { transform: translate3d(0,0,0) rotate(360deg); }
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in { animation: fadeIn 1.2s ease forwards; opacity: 0; }
+@keyframes fadeIn { to { opacity: 1; transform: none; } }
+
+.slide-up { animation: slideUp 1s ease forwards; opacity: 0; transform: translateY(50px); }
+@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ===== HEADER ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  position: relative;
+  z-index: 2;
+}
+#logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.toggle-lang {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.toggle-lang:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+/* ===== INTRO ===== */
+.intro {
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  z-index: 2;
+}
+.profile-pic {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.6);
+  object-fit: cover;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+.intro h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+.intro p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.7;
+}
+.intro-buttons {
+  margin-top: 25px;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.intro-buttons a {
+  background: rgba(255,255,255,0.2);
+  padding: 12px 25px;
+  border-radius: 50px;
+  transition: 0.3s;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+}
+.intro-buttons a:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.4);
+}
+
+/* ===== SOCIAL ICONS ===== */
+.social {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 25px;
+}
+.social a {
+  font-size: 1.8rem;
+  transition: 0.3s;
+}
+.social a:hover {
+  transform: rotateY(15deg) scale(1.2);
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 70px 20px;
+  position: relative;
+  z-index: 2;
+}
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ===== GRID CARDS ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 25px;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  background: rgba(255,255,255,0.2);
+}
+
+/* ===== SLIDER ===== */
+.slider-container {
+  position: relative;
+  max-width: 900px;
+  margin: 50px auto;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.slider {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+.slide {
+  min-width: 100%;
+  text-align: center;
+  padding: 20px;
+}
+.slide img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: transform 0.3s;
+}
+.slide img:hover {
+  transform: scale(1.05) rotateY(10deg);
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.3);
+  border: none;
+  font-size: 2rem;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.prev:hover, .next:hover {
+  background: rgba(255,255,255,0.5);
+  transform: translateY(-50%) scale(1.2);
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* ===== CONTACT FORM ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: auto;
+}
+input, textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+button.submit {
+  background: #fff;
+  color: #333;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+button.submit:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== FLOATING SHAPES ===== -->
+<div class="glass-shape" style="top:10%; left:5%; width:80px; height:80px;"></div>
+<div class="glass-shape" style="top:20%; left:60%; width:120px; height:120px;"></div>
+<div class="glass-shape" style="top:70%; left:15%; width:70px; height:70px;"></div>
+<div class="glass-shape" style="top:50%; left:80%; width:100px; height:100px;"></div>
+
+<header class="fade-in">
+  <h2 id="logo">Amany Btoush</h2>
+  <button class="toggle-lang" onclick="toggleLanguage()">EN/AR</button>
+</header>
+
+<div class="intro slide-up">
+  <img src="https://i.postimg.cc/8CCSr2B5/amany.jpg" alt="Amany Btoush" class="profile-pic">
+  <h1 id="intro-title">مرحبا! أنا أماني بطوش</h1>
+  <p id="intro-desc">مهندسة برمجيات متخصصة في تطوير الويب الأمامي وتطبيقات أندرويد. أسعى لتحقيق أهدافي وأحب العمل ضمن فريق محترف.</p>
+  <div class="intro-buttons">
+    <a href="https://wa.me/0798053376" target="_blank">واتساب مباشر</a>
+    <a href="https://www.instagram.com/amanybtoush11" target="_blank">📸 إنستغرام</a>
+  </div>
+  <div class="social">
+    <a href="#"><span>🌐</span></a>
+    <a href="#"><span>💻</span></a>
+    <a href="#"><span>🚀</span></a>
+  </div>
+</div>
+
+<section id="about" class="fade-in">
+  <h2>About Me</h2>
+  <div class="grid">
+    <div class="card"><h3>Technical Skills</h3><p>HTML, CSS, JavaScript, PHP, Kotlin, QA</p></div>
+    <div class="card"><h3>Soft Skills</h3><p>Communication, Creativity, Teamwork</p></div>
+    <div class="card"><h3>Languages</h3><p>Arabic (Native), English (Fluent)</p></div>
+  </div>
+</section>
+
+<section id="experience" class="fade-in">
+  <h2>Experience</h2>
+  <div class="grid">
+    <div class="card"><h3>QA – Software Testing</h3><p>The Hope International – Amman, Jordan</p><p>Tools: Postman, Fiddler, Ghost Inspector</p></div>
+    <div class="card"><h3>Developer</h3><p>Android Apps, Web Projects, Front-end & UI Design</p></div>
+  </div>
+</section>
+
+<section id="slider" class="fade-in">
+  <h2>اقتباسات وصور</h2>
+  <div class="slider-container">
+    <div class="slider">
+      <div class="slide"><img src="https://via.placeholder.com/800x400/ae6cf1/ffffff?text=Creativity" alt=""><p>"الإبداع هو سر النجاح في البرمجة"</p></div>
+      <div class="slide"><img src="https://via.placeholder.com/800x400/cc80ff/ffffff?text=Teamwork" alt=""><p>"التعاون ضمن الفريق يسرّع الوصول للأهداف"</p></div>
+      <div class="slide"><img src="https://via.placeholder.com/800x400/b96dff/ffffff?text=Learning" alt=""><p>"التعلّم المستمر يفتح آفاقًا جديدة"</p></div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+</section>
+
+<section id="contact" class="fade-in">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="الاسم" required>
+    <input type="email" placeholder="البريد الإلكتروني" required>
+    <textarea placeholder="رسالتك" rows="5" required></textarea>
+    <button class="submit" type="submit">إرسال</button>
+  </form>
+</section>
+
+<footer>&copy; 2025 Amany Btoush | All rights reserved</footer>
+
+<script src="https://unpkg.com/i18next@21.9.1/dist/umd/i18next.min.js"></script>
+<script>
+/* ===== LANGUAGE SWITCH ===== */
+const resources = {
+  en: { translation: {
+    "intro-title":"Hello! I'm Amany Btoush",
+    "intro-desc":"Software Engineer specializing in Web & Android development. Passionate about teamwork, creativity, and continuous learning."
+  }},
+  ar: { translation: {
+    "intro-title":"مرحبا! أنا أماني بطوش",
+    "intro-desc":"مهندسة برمجيات متخصصة في تطوير الويب الأمامي وتطبيقات أندرويد. أسعى لتحقيق أهدافي وأحب العمل ضمن فريق محترف."
+  }}
+};
+i18next.init({ lng:'ar', debug:false, resources });
+function updateContent() {
+  document.getElementById('intro-title').innerText = i18next.t('intro-title');
+  document.getElementById('intro-desc').innerText = i18next.t('intro-desc');
+}
+function toggleLanguage() {
+  i18next.changeLanguage(i18next.language === 'ar' ? 'en' : 'ar', updateContent);
+}
+updateContent();
+
+/* ===== SLIDER ===== */
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const slider = document.querySelector(".slider");
+document.querySelector(".next").addEventListener("click", () => {
+  currentSlide = (currentSlide + 1) % slides.length;
+  slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+});
+document.querySelector(".prev").addEventListener("click", () => {
+  currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+  slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+});
+</script>
+</body>
+</html>
